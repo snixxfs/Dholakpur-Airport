@@ -38,6 +38,7 @@ import { HelipadLounge } from './HelipadLounge';
 import { FuelTrucks } from './FuelTrucks';
 import { DtgmMarkers } from './DtgmMarkers';
 import { CockpitInstruments } from './CockpitInstruments';
+import { CctvTowers } from './CctvTowers';
 import { Warehouse, type GateVisual } from './Warehouse';
 import { AircraftFleet, GroundFleet, RoadFleet, PassengerFleet } from './Vehicles';
 import { AirportDebugVisualizer } from './DebugVisualizer';
@@ -420,6 +421,7 @@ export default function Scene() {
         <FuelTrucks />
         <DtgmMarkers />
         <CockpitInstruments />
+        <CctvTowers />
         <Warehouse docks={gates} dockStates={gateStates.split(',') as GateVisual[]} />
         <AircraftFleet />
         <GroundFleet />
