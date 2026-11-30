@@ -4,11 +4,11 @@ import React from 'react';
 
 /**
  * VIP Heli-Taxi Passenger Executive Lounge & Flight Operations Pavilion
- * Located adjacent to the VIP Helipad touchdown ring at [-95, 0, 48].
+ * Located adjacent to the VIP Helipad touchdown ring at [-105, 0, 8].
  */
 export function HelipadLounge() {
   return (
-    <group position={[-95, 0, 48]} name="HelipadExecutiveLounge">
+    <group position={[-105, 0, 8]} name="HelipadExecutiveLounge">
       {/* Modern Glass & Timber Pavilion Building */}
       <mesh position={[0, 2.5, 0]} castShadow receiveShadow>
         <boxGeometry args={[14, 5, 10]} />

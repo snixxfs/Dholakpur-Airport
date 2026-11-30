@@ -208,7 +208,7 @@ function HelicopterModel() {
   });
 
   return (
-    <group ref={groupRef} position={[-135, 0.35, 48]}>
+    <group ref={groupRef} position={[-145, 0.35, 8]}>
       {/* 1:1 Scale AgustaWestland AW101 VIP Helicopter */}
       <primitive object={sceneClone} />
 
@@ -233,30 +233,30 @@ function HelicopterModel() {
 export function HelipadZone() {
   const timeOfDay = useWT((s) => s.timeOfDay);
   const isNight = timeOfDay === 'night' || timeOfDay === 'sunset';
-  const center: V3 = [-135, 0, 48];
+  const center: V3 = [-145, 0, 8];
 
   return (
     <group>
       {/* 1. Main Non-Slip Concrete Helipad Deck (Diameter 26m, Height 0.32m) */}
-      <mesh position={[-135, 0.16, 48]} receiveShadow castShadow>
+      <mesh position={[-145, 0.16, 8]} receiveShadow castShadow>
         <cylinderGeometry args={[13, 13, 0.32, 48]} />
         <meshStandardMaterial color="#282e37" roughness={0.85} metalness={0.15} />
       </mesh>
 
       {/* Outer Safety Yellow Perimeter Border Ring (Diameter 25m) */}
-      <mesh position={[-135, 0.33, 48]} rotation={[-Math.PI / 2, 0, 0]}>
+      <mesh position={[-145, 0.33, 8]} rotation={[-Math.PI / 2, 0, 0]}>
         <ringGeometry args={[12.2, 12.8, 48]} />
         <meshStandardMaterial color="#facc15" roughness={0.4} />
       </mesh>
 
       {/* Inner White Touchdown / Lift-off (TLOF) Aiming Ring (Diameter 18m) */}
-      <mesh position={[-135, 0.332, 48]} rotation={[-Math.PI / 2, 0, 0]}>
+      <mesh position={[-145, 0.332, 8]} rotation={[-Math.PI / 2, 0, 0]}>
         <ringGeometry args={[8.6, 9.4, 48]} />
         <meshStandardMaterial color="#ffffff" roughness={0.3} />
       </mesh>
 
       {/* Bold Yellow 'H' Identification Symbol in Center of Helipad */}
-      <group position={[-135, 0.335, 48]} rotation={[-Math.PI / 2, 0, 0]}>
+      <group position={[-145, 0.335, 8]} rotation={[-Math.PI / 2, 0, 0]}>
         {/* Left Vertical Bar */}
         <mesh position={[-2.2, 0, 0]}>
           <planeGeometry args={[1.2, 6.2]} />
@@ -280,7 +280,7 @@ export function HelipadZone() {
       </group>
 
       {/* Red Safety Perimeter Border Arc */}
-      <mesh position={[-135, 0.328, 48]} rotation={[-Math.PI / 2, 0, 0]}>
+      <mesh position={[-145, 0.328, 8]} rotation={[-Math.PI / 2, 0, 0]}>
         <ringGeometry args={[12.8, 13.0, 48]} />
         <meshStandardMaterial color="#ef4444" />
       </mesh>
@@ -290,10 +290,10 @@ export function HelipadZone() {
 
       {/* Four Elevated Corner Floodlight Masts (Night / Sunset Operations) */}
       {[
-        [-150, 48 - 14],
-        [-150, 48 + 14],
-        [-120, 48 - 14],
-        [-120, 48 + 14],
+        [-160, 8 - 14],
+        [-160, 8 + 14],
+        [-130, 8 - 14],
+        [-130, 8 + 14],
       ].map(([fx, fz], idx) => (
         <group key={idx} position={[fx, 0, fz]}>
           {/* Mast Pole */}
@@ -314,23 +314,23 @@ export function HelipadZone() {
       ))}
 
       {/* Airport Windsock */}
-      <HelipadWindsock pos={[-120, 0, 35]} />
+      <HelipadWindsock pos={[-130, 0, -5]} />
 
-      {/* 2. Painted Passenger Safety Walkway from Helipad to Terminal (X = -135 to -112, Z = 48) */}
-      <mesh position={[-123.5, 0.28, 48]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+      {/* 2. Painted Passenger Safety Walkway from Helipad to VIP Lounge (X = -145 to -122, Z = 8) */}
+      <mesh position={[-133.5, 0.28, 8]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[23, 2.8]} />
         <meshStandardMaterial color="#1e293b" roughness={0.8} />
       </mesh>
       {/* Yellow Safety Boundary Stripes on Walkway */}
       {[-1.3, 1.3].map((sy) => (
-        <mesh key={sy} position={[-123.5, 0.285, 48 + sy]} rotation={[-Math.PI / 2, 0, 0]}>
+        <mesh key={sy} position={[-133.5, 0.285, 8 + sy]} rotation={[-Math.PI / 2, 0, 0]}>
           <planeGeometry args={[23, 0.2]} />
           <meshStandardMaterial color="#facc15" />
         </mesh>
       ))}
 
       {/* 3. VIP Passenger Waiting Shelter & Pavilion */}
-      <group position={[-112, 0, 48]}>
+      <group position={[-122, 0, 8]}>
         {/* Concrete Foundation Plinth */}
         <mesh position={[0, 0.25, 0]} receiveShadow>
           <boxGeometry args={[4.5, 0.45, 5.0]} />

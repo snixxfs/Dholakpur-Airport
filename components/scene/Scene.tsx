@@ -84,8 +84,8 @@ const PRESETS: Record<CameraPreset, { pos: THREE.Vector3; target: THREE.Vector3 
     target: new THREE.Vector3(70, 2, -64),
   },
   helipad: {
-    pos: new THREE.Vector3(-102, 14, 68),
-    target: new THREE.Vector3(-135, 3, 48),
+    pos: new THREE.Vector3(-118, 14, 28),
+    target: new THREE.Vector3(-145, 3, 8),
   },
   cockpit: {
     pos: new THREE.Vector3(-160, 9, -72),

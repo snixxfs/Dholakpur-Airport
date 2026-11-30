@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { AirportGraph, createKempegowdaGraph, type GraphNode } from './graph';
 import { AIRLINES, AIRCRAFT_MODELS, DESTINATIONS, type AirlineSeed, type AircraftModelSeed } from '../data';
+import { airportAudio } from '../audio';
 
 export type SimPhase =
   | 'scheduled'
@@ -204,27 +205,27 @@ export class SimulationEngine {
       paxFraction: 0.35,
     });
 
-    // 2. Seed Gate 202: Air India Airbus A350-900 (Boarding)
+    // 2. Seed Gate 202: Air India Airbus A350-900 (Pushback onto Taxiway Alpha)
     this.spawnAircraft({
       airlineIndex: 6, // Air India
       modelName: 'Airbus A350-900',
       gateId: 'GATE_202',
       gateIndex: 1,
-      initialPhase: 'boarding',
-      paxFraction: 0.85,
+      initialPhase: 'pushback_active',
+      paxFraction: 0.95,
     });
 
-    // 3. Seed Gate 204: Singapore Airlines Boeing 787-9 Dreamliner (Servicing)
+    // 3. Seed Gate 204: Singapore Airlines Boeing 787-9 Dreamliner (Boarding)
     this.spawnAircraft({
       airlineIndex: 3, // Singapore Airlines
       modelName: 'Boeing 787-9 Dreamliner',
       gateId: 'GATE_204',
       gateIndex: 3,
-      initialPhase: 'servicing',
-      paxFraction: 0,
+      initialPhase: 'boarding',
+      paxFraction: 0.85,
     });
 
-    // 4. Seed Inbound Flight: IndiGo Airbus A321neo on ILS Approach (Sequenced for 09L)
+    // 4. Seed Inbound Flight: IndiGo Airbus A321neo on ILS Final Approach (Landing on 09L)
     this.spawnAircraft({
       airlineIndex: 7, // IndiGo
       modelName: 'Airbus A321neo',
@@ -234,13 +235,23 @@ export class SimulationEngine {
       paxFraction: 1.0,
     });
 
+    // 5. Seed Takeoff Flight: Qatar Airways Boeing 777-300ER (Immediate Takeoff Roll on 09L)
+    this.spawnAircraft({
+      airlineIndex: 2, // Qatar Airways
+      modelName: 'Boeing 777-300ER',
+      gateId: 'GATE_203',
+      gateIndex: 2,
+      initialPhase: 'takeoff_roll',
+      paxFraction: 1.0,
+    });
+
     // Seed Landside Road Traffic (Taxis, Shuttles, Cars)
     this.seedLandsideVehicles();
 
     // Seed Passengers in Terminal 2 Concourse & VIP Helipad
     this.seedPassengers();
 
-    // Seed VIP Heli-Taxi System (Helipad at X = -135, Z = 48)
+    // Seed VIP Heli-Taxi System (Helipad at X = -145, Z = 8)
     this.seedHelicopter();
   }
 
@@ -250,7 +261,7 @@ export class SimulationEngine {
       callsign: 'BLADE 1',
       registration: 'VT-BLR',
       model: 'AgustaWestland AW101 VIP',
-      pos: new THREE.Vector3(-240, 52, 120),
+      pos: new THREE.Vector3(-240, 52, 60),
       heading: 0.78, // ~45 degrees inbound
       pitch: -0.12,
       roll: -0.15,
@@ -260,7 +271,7 @@ export class SimulationEngine {
       phaseTimer: 0,
       paxOnboard: 4,
       maxPax: 8,
-      helipadPos: new THREE.Vector3(-135, 0.35, 48),
+      helipadPos: new THREE.Vector3(-145, 0.35, 8),
     };
   }
 
@@ -286,6 +297,15 @@ export class SimulationEngine {
         startPos.copy(appNode.pos);
         heading = Math.PI / 2; // facing East down Runway 09L
       }
+    } else if (params.initialPhase === 'takeoff_roll') {
+      startPos.set(-140, 0.28, 88);
+      heading = Math.PI / 2;
+    } else if (params.initialPhase === 'pushback_active') {
+      const pushNode = this.graph.nodes.get(`${params.gateId}_PUSH`);
+      if (pushNode) {
+        startPos.copy(pushNode.pos);
+      }
+      heading = Math.PI - 0.4 * (Math.PI / 2);
     }
 
     const paxTotal = Math.round(model.paxCapacity * (0.8 + Math.random() * 0.2));
@@ -315,8 +335,8 @@ export class SimulationEngine {
       heading,
       pitch: 0,
       roll: 0,
-      speedKts: params.initialPhase === 'approaching' ? 140 : 0,
-      targetSpeedKts: params.initialPhase === 'approaching' ? 135 : 0,
+      speedKts: params.initialPhase === 'takeoff_roll' ? 95 : params.initialPhase === 'approaching' ? 140 : 0,
+      targetSpeedKts: params.initialPhase === 'takeoff_roll' ? 155 : params.initialPhase === 'approaching' ? 135 : 0,
       collisionRadius,
       phase: params.initialPhase,
       phaseTimer: 0,
@@ -336,8 +356,11 @@ export class SimulationEngine {
     };
 
     // Lock gate occupancy only if parked/docked at gate
-    if (params.initialPhase !== 'approaching' && params.initialPhase !== 'runway_exit') {
+    if (params.initialPhase !== 'approaching' && params.initialPhase !== 'runway_exit' && params.initialPhase !== 'takeoff_roll') {
       this.atc.gateOccupancy.set(params.gateId, aircraft.id);
+    }
+    if (params.initialPhase === 'takeoff_roll') {
+      this.atc.runwayOccupiedBy = aircraft.id;
     }
 
     // Initial Path setup
@@ -585,11 +608,11 @@ export class SimulationEngine {
     const vipClothes = ['#0f172a', '#1e293b', '#334155', '#475569'];
     for (let i = 0; i < 4; i++) {
       const isBoarding = i >= 2;
-      const startX = isBoarding ? -118 - i * 3 : -135 + i * 4;
+      const startX = isBoarding ? -126 - i * 3 : -145 + i * 4;
       this.passengers.push({
         id: `PAX-VIP-${i + 1}`,
-        pos: new THREE.Vector3(startX, 0.32, 48),
-        targetPos: isBoarding ? new THREE.Vector3(-134, 0.35, 48) : new THREE.Vector3(-114, 0.28, 48),
+        pos: new THREE.Vector3(startX, 0.32, 8),
+        targetPos: isBoarding ? new THREE.Vector3(-144, 0.35, 8) : new THREE.Vector3(-122, 0.28, 8),
         speed: 0.85,
         heading: isBoarding ? -Math.PI / 2 : Math.PI / 2,
         hasLuggage: true,
@@ -809,6 +832,7 @@ export class SimulationEngine {
       ac.phase = 'touchdown_roll';
       ac.phaseTimer = 0;
       this.atc.runwayOccupiedBy = ac.id;
+      airportAudio.playTouchdown();
     }
   }
 
@@ -837,6 +861,7 @@ export class SimulationEngine {
       ac.pos.y = 0.28; // Touchdown on runway pavement!
       ac.pitch = 0;
       ac.phaseTimer = 0;
+      airportAudio.playTouchdown();
     }
   }
 
@@ -952,7 +977,7 @@ export class SimulationEngine {
   private updateDisembarking(ac: SimAircraft, dt: number) {
     // Disembark passengers down to 0
     if (ac.paxOnboard > 0) {
-      ac.paxOnboard = Math.max(0, ac.paxOnboard - Math.round(18 * dt * this.simSpeed));
+      ac.paxOnboard = Math.max(0, ac.paxOnboard - Math.round(32 * dt * this.simSpeed));
     } else {
       ac.phase = 'unloading';
       ac.phaseTimer = 0;
@@ -962,7 +987,7 @@ export class SimulationEngine {
   private updateUnloading(ac: SimAircraft, dt: number) {
     // Offload baggage dollies
     if (ac.bagsUnloaded < ac.bagsTotal) {
-      ac.bagsUnloaded = Math.min(ac.bagsTotal, ac.bagsUnloaded + Math.round(24 * dt * this.simSpeed));
+      ac.bagsUnloaded = Math.min(ac.bagsTotal, ac.bagsUnloaded + Math.round(42 * dt * this.simSpeed));
     } else {
       ac.phase = 'servicing';
       ac.phaseTimer = 0;
@@ -972,9 +997,9 @@ export class SimulationEngine {
   private updateServicing(ac: SimAircraft, dt: number) {
     // Bowser refueling & catering
     if (ac.fuelPercent < 100) {
-      ac.fuelPercent = Math.min(100, ac.fuelPercent + Math.round(12 * dt * this.simSpeed));
+      ac.fuelPercent = Math.min(100, ac.fuelPercent + Math.round(20 * dt * this.simSpeed));
     }
-    if (ac.phaseTimer > 8.0 && ac.fuelPercent >= 100) {
+    if (ac.phaseTimer > 5.0 && ac.fuelPercent >= 100) {
       ac.cateringComplete = true;
       ac.cleanComplete = true;
       ac.phase = 'boarding';
@@ -985,7 +1010,7 @@ export class SimulationEngine {
   private updateBoarding(ac: SimAircraft, dt: number) {
     // Board departing passengers up to capacity
     if (ac.paxOnboard < ac.paxDepartingTotal) {
-      ac.paxOnboard = Math.min(ac.paxDepartingTotal, ac.paxOnboard + Math.round(20 * dt * this.simSpeed));
+      ac.paxOnboard = Math.min(ac.paxDepartingTotal, ac.paxOnboard + Math.round(35 * dt * this.simSpeed));
     } else {
       ac.phase = 'pushback_prep';
       ac.phaseTimer = 0;
@@ -1070,6 +1095,7 @@ export class SimulationEngine {
       ac.phaseTimer = 0;
       ac.targetSpeedKts = 155;
       ac.heading = Math.PI / 2; // Aligned down Runway 09L
+      airportAudio.playTakeoff();
     }
   }
 
@@ -1509,17 +1535,24 @@ export class SimulationEngine {
     }
   }
 
+  private spawnCooldownTimer = 0;
+
   private processSpawnCycle(dt: number) {
-    // Maintain healthy traffic: 4 active flights at airport
-    if (this.aircraft.length < 4) {
-      // Find a free gate stand
+    this.spawnCooldownTimer += dt;
+    // Maintain continuous airport operations: keep up to 6 simultaneous flights
+    if (this.aircraft.length < 6 && this.spawnCooldownTimer > 8.0) {
+      // Find a gate that is either free or about to be vacated by a taxiing flight
       const freeGateEntry = [0, 1, 2, 3].find((gIdx) => {
         const gId = `GATE_20${gIdx + 1}`;
-        return !this.atc.gateOccupancy.has(gId);
+        const occ = this.atc.gateOccupancy.get(gId);
+        if (!occ) return true;
+        const occAc = this.aircraft.find((a) => a.id === occ);
+        return !occAc || ['pushback_active', 'taxi_out', 'holding_short_09L', 'cleared_lineup', 'takeoff_roll', 'rotation_climb', 'departed'].includes(occAc.phase);
       });
 
       if (freeGateEntry !== undefined) {
-        const models = ['Airbus A380-800', 'Airbus A350-900', 'Airbus A321neo', 'Boeing 787-9 Dreamliner', 'Boeing 777-300ER'];
+        this.spawnCooldownTimer = 0;
+        const models = ['Airbus A380-800', 'Airbus A350-900', 'Airbus A321neo', 'Boeing 787-9 Dreamliner', 'Boeing 777-300ER', 'Boeing 737 MAX 8'];
         const chosenModel = models[Math.floor(Math.random() * models.length)];
         this.spawnAircraft({
           airlineIndex: Math.floor(Math.random() * AIRLINES.length),

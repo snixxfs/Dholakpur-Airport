@@ -3,7 +3,7 @@
 import React from 'react';
 import { useWT } from '@/lib/store';
 
-export function RadarHud() {
+export function RadarHud({ bottomOpen = true }: { bottomOpen?: boolean }) {
   const activeSiteId = useWT((s) => s.activeSiteId);
   const site = useWT((s) => s.sites[activeSiteId]);
   const [open, setOpen] = React.useState(false);
@@ -11,7 +11,7 @@ export function RadarHud() {
   if (!site) return null;
 
   return (
-    <div style={{ position: 'absolute', bottom: '24px', left: '24px', zIndex: 30 }}>
+    <div className={`radar-hud-container ${bottomOpen ? '' : 'is-bottom-collapsed'}`}>
       {open ? (
         <div
           style={{

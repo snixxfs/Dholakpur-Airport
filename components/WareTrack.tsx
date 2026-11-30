@@ -246,7 +246,7 @@ export default function WareTrack() {
         <KpiCards />
         <FloatingControls />
         <LegendPill />
-        <RadarHud />
+        <RadarHud bottomOpen={bottomOpen} />
 
         {/* Right-Side Telemetry Drawer */}
         <div className={`side-drawer-wrap ${sideOpen ? 'is-open' : 'is-closed'}`}>

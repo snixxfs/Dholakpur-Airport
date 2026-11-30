@@ -91,6 +91,68 @@ class AirportAudioEngine {
       osc.stop(now + i * 0.15 + 0.85);
     });
   }
+
+  public playTouchdown() {
+    if (this.isMuted || !this.ctx || !this.masterGain) return;
+    try {
+      const now = this.ctx.currentTime;
+      // 1. High-frequency rubber tire touchdown screech chirp
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(1600, now);
+      osc.frequency.exponentialRampToValueAtTime(320, now + 0.35);
+
+      const filter = this.ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(1400, now);
+      filter.Q.setValueAtTime(4.0, now);
+
+      gain.gain.setValueAtTime(0.22, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(this.masterGain);
+      osc.start(now);
+      osc.stop(now + 0.42);
+
+      // 2. Heavy landing gear contact thump
+      const thump = this.ctx.createOscillator();
+      const thumpGain = this.ctx.createGain();
+      thump.type = 'sine';
+      thump.frequency.setValueAtTime(95, now);
+      thump.frequency.exponentialRampToValueAtTime(40, now + 0.25);
+      thumpGain.gain.setValueAtTime(0.35, now);
+      thumpGain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+      thump.connect(thumpGain);
+      thumpGain.connect(this.masterGain);
+      thump.start(now);
+      thump.stop(now + 0.32);
+    } catch {}
+  }
+
+  public playTakeoff() {
+    if (this.isMuted || !this.ctx || !this.masterGain) return;
+    try {
+      const now = this.ctx.currentTime;
+      // High-thrust turbofan spool-up roar
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(80, now);
+      osc.frequency.exponentialRampToValueAtTime(360, now + 2.2);
+
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.linearRampToValueAtTime(0.28, now + 1.2);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 3.0);
+
+      osc.connect(gain);
+      gain.connect(this.masterGain);
+      osc.start(now);
+      osc.stop(now + 3.1);
+    } catch {}
+  }
 }
 
 export const airportAudio = new AirportAudioEngine();
