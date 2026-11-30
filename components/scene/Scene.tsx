@@ -23,6 +23,7 @@ import { TaxiwayLights } from './TaxiwayLights';
 import { RwslLights } from './RwslLights';
 import { VdgsDisplay } from './VdgsDisplay';
 import { WindsockMast } from './WindsockMast';
+import { AircraftNightWindows } from './AircraftNightWindows';
 import { Warehouse, type GateVisual } from './Warehouse';
 import { AircraftFleet, GroundFleet, RoadFleet, PassengerFleet } from './Vehicles';
 import { AirportDebugVisualizer } from './DebugVisualizer';
@@ -390,6 +391,7 @@ export default function Scene() {
         <RwslLights />
         <VdgsDisplay />
         <WindsockMast />
+        <AircraftNightWindows />
         <Warehouse docks={gates} dockStates={gateStates.split(',') as GateVisual[]} />
         <AircraftFleet />
         <GroundFleet />
