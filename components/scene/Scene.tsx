@@ -33,6 +33,7 @@ import { CateringTrucks } from './CateringTrucks';
 import { BaggageCarousels } from './BaggageCarousels';
 import { Marshaller } from './Marshaller';
 import { AirfieldDrainage } from './AirfieldDrainage';
+import { DropoffPortico } from './DropoffPortico';
 import { Warehouse, type GateVisual } from './Warehouse';
 import { AircraftFleet, GroundFleet, RoadFleet, PassengerFleet } from './Vehicles';
 import { AirportDebugVisualizer } from './DebugVisualizer';
@@ -410,6 +411,7 @@ export default function Scene() {
         <BaggageCarousels />
         <Marshaller />
         <AirfieldDrainage />
+        <DropoffPortico />
         <Warehouse docks={gates} dockStates={gateStates.split(',') as GateVisual[]} />
         <AircraftFleet />
         <GroundFleet />
