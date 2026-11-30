@@ -28,6 +28,7 @@ import { KpiCards } from './ui/KpiCards';
 import { SitePanel } from './ui/SitePanel';
 import { ShipmentTimeline } from './ui/ShipmentTimeline';
 import { OpsTabs } from './ui/OpsTabs';
+import { RadarHud } from './ui/RadarHud';
 import { cameraApi } from '@/lib/camera';
 import { useWT, type CameraPreset, type TimeOfDay } from '@/lib/store';
 
@@ -245,6 +246,7 @@ export default function WareTrack() {
         <KpiCards />
         <FloatingControls />
         <LegendPill />
+        <RadarHud />
 
         {/* Right-Side Telemetry Drawer */}
         <div className={`side-drawer-wrap ${sideOpen ? 'is-open' : 'is-closed'}`}>
