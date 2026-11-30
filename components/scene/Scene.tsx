@@ -37,6 +37,7 @@ import { DropoffPortico } from './DropoffPortico';
 import { HelipadLounge } from './HelipadLounge';
 import { FuelTrucks } from './FuelTrucks';
 import { DtgmMarkers } from './DtgmMarkers';
+import { CockpitInstruments } from './CockpitInstruments';
 import { Warehouse, type GateVisual } from './Warehouse';
 import { AircraftFleet, GroundFleet, RoadFleet, PassengerFleet } from './Vehicles';
 import { AirportDebugVisualizer } from './DebugVisualizer';
@@ -418,6 +419,7 @@ export default function Scene() {
         <HelipadLounge />
         <FuelTrucks />
         <DtgmMarkers />
+        <CockpitInstruments />
         <Warehouse docks={gates} dockStates={gateStates.split(',') as GateVisual[]} />
         <AircraftFleet />
         <GroundFleet />
