@@ -18,6 +18,7 @@ import { GateFids } from './GateFids';
 import { RvrSensors } from './RvrSensors';
 import { Jetbridges } from './Jetbridges';
 import { TerminalPlaza } from './TerminalPlaza';
+import { BaggageSystem } from './BaggageSystem';
 import { Warehouse, type GateVisual } from './Warehouse';
 import { AircraftFleet, GroundFleet, RoadFleet, PassengerFleet } from './Vehicles';
 import { AirportDebugVisualizer } from './DebugVisualizer';
@@ -380,6 +381,7 @@ export default function Scene() {
         <RvrSensors />
         <Jetbridges />
         <TerminalPlaza />
+        <BaggageSystem />
         <Warehouse docks={gates} dockStates={gateStates.split(',') as GateVisual[]} />
         <AircraftFleet />
         <GroundFleet />
