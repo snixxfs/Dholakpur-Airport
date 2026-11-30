@@ -16,6 +16,7 @@ import {
   Wind,
 } from 'lucide-react';
 import { airportAudio } from '@/lib/audio';
+import { NotamBanner } from './NotamBanner';
 import { useWT } from '@/lib/store';
 import { type WeatherType } from '@/lib/sim/weather';
 import { airportHealth, useSelectAndFocus } from './shared';
@@ -365,6 +366,7 @@ export function TopBar() {
       <div className="topbar-left">
         <AirportSwitcher />
         <AtisWeatherChip />
+        <NotamBanner />
       </div>
 
       <div className="topbar-center">
