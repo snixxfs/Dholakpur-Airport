@@ -26,6 +26,7 @@ import { WindsockMast } from './WindsockMast';
 import { AircraftNightWindows } from './AircraftNightWindows';
 import { DeicingPad } from './DeicingPad';
 import { FollowMeCar } from './FollowMeCar';
+import { TerminalInterior } from './TerminalInterior';
 import { Warehouse, type GateVisual } from './Warehouse';
 import { AircraftFleet, GroundFleet, RoadFleet, PassengerFleet } from './Vehicles';
 import { AirportDebugVisualizer } from './DebugVisualizer';
@@ -396,6 +397,7 @@ export default function Scene() {
         <AircraftNightWindows />
         <DeicingPad />
         <FollowMeCar />
+        <TerminalInterior />
         <Warehouse docks={gates} dockStates={gateStates.split(',') as GateVisual[]} />
         <AircraftFleet />
         <GroundFleet />
