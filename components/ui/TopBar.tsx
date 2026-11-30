@@ -13,9 +13,11 @@ import {
   Search,
   Volume2,
   VolumeX,
+  Megaphone,
   Wind,
 } from 'lucide-react';
 import { airportAudio } from '@/lib/audio';
+import { playTerminalAnnouncement } from '@/lib/announcements';
 import { NotamBanner } from './NotamBanner';
 import { useWT } from '@/lib/store';
 import { type WeatherType } from '@/lib/sim/weather';
@@ -393,6 +395,18 @@ export function TopBar() {
         >
           <PlusCircle size={14} />
           <span>Inbound Flight</span>
+        </button>
+        <button
+          className="icon-btn"
+          onClick={() =>
+            playTerminalAnnouncement(
+              'Attention all passengers, IndiGo flight 6E 504 is now boarding at Gate 202. Please proceed to the gate.'
+            )
+          }
+          title="Broadcast Terminal PA Announcement"
+          style={{ background: 'rgba(15, 23, 42, 0.75)', border: '1px solid rgba(51, 65, 85, 0.6)', color: '#38bdf8' }}
+        >
+          <Megaphone size={15} />
         </button>
         <SoundButton />
         <EventBell />
