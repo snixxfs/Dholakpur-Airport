@@ -73,6 +73,16 @@ Every flight experiences an authentic turnaround sequence synchronized with grou
 - **Web Audio Soundscape**: Procedural audio engine synthesizing jet engine spool-up and airport chimes.
 - **Floating Controls**: Real-time simulation speed slider (1x, 2x, 5x), day/sunset/night lighting toggle, and sound controls.
 
+### 9. Real-Time Airport Operations & Avionics Suite (v3.0)
+- **Primary Surveillance Radar (PSR) HUD**: Real-time 24 NM radar scope showing live aircraft blips, squawk codes, flight levels, and vector cones.
+- **Runway Status Lights (RWSL)**: Automatic red entrance hold bars that illuminate when Runway 09L is occupied by landing or taking-off aircraft.
+- **Visual Docking Guidance System (VDGS)**: SafeDock laser sensor displays guiding aircraft into gate stands with dynamic distance countdowns and stop bars.
+- **Telescopic Jetways**: Articulating glass-and-steel aerobridges connecting terminal rotundas directly to aircraft doors when docked.
+- **Terminal 2 Bamboo Garden Plaza**: Authentic Kempegowda landside architecture with outdoor timber pavilions and lotus reflecting ponds.
+- **Airside Ground Fleet**: Baggage tractors with LD3 cargo container dollies, catering scissor-lift trucks, mobile GPUs, and "FOLLOW ME" escort vehicles.
+- **Terminal Public Address (PA)**: Text-to-speech boarding and security announcements with synthesized multi-tone chimes.
+- **Cockpit EFIS Avionics**: Glass cockpit Primary Flight Display (PFD) and Navigation Display (ND) with artificial horizon in cockpit camera view.
+
 ---
 
 ## 🛠️ Architecture & Tech Stack
