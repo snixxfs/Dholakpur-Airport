@@ -28,6 +28,7 @@ import { DeicingPad } from './DeicingPad';
 import { FollowMeCar } from './FollowMeCar';
 import { TerminalInterior } from './TerminalInterior';
 import { FloodlightTowers } from './FloodlightTowers';
+import { EngineVFX } from './EngineVFX';
 import { Warehouse, type GateVisual } from './Warehouse';
 import { AircraftFleet, GroundFleet, RoadFleet, PassengerFleet } from './Vehicles';
 import { AirportDebugVisualizer } from './DebugVisualizer';
@@ -400,6 +401,7 @@ export default function Scene() {
         <FollowMeCar />
         <TerminalInterior />
         <FloodlightTowers />
+        <EngineVFX />
         <Warehouse docks={gates} dockStates={gateStates.split(',') as GateVisual[]} />
         <AircraftFleet />
         <GroundFleet />
