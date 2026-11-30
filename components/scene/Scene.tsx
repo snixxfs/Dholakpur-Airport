@@ -16,6 +16,7 @@ import { PerimeterSecurity } from './PerimeterSecurity';
 import { SurfaceDetails } from './SurfaceDetails';
 import { GateFids } from './GateFids';
 import { RvrSensors } from './RvrSensors';
+import { Jetbridges } from './Jetbridges';
 import { Warehouse, type GateVisual } from './Warehouse';
 import { AircraftFleet, GroundFleet, RoadFleet, PassengerFleet } from './Vehicles';
 import { AirportDebugVisualizer } from './DebugVisualizer';
@@ -376,6 +377,7 @@ export default function Scene() {
         <SurfaceDetails />
         <GateFids />
         <RvrSensors />
+        <Jetbridges />
         <Warehouse docks={gates} dockStates={gateStates.split(',') as GateVisual[]} />
         <AircraftFleet />
         <GroundFleet />
