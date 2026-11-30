@@ -39,6 +39,7 @@ import { FuelTrucks } from './FuelTrucks';
 import { DtgmMarkers } from './DtgmMarkers';
 import { CockpitInstruments } from './CockpitInstruments';
 import { CctvTowers } from './CctvTowers';
+import { GroundPower } from './GroundPower';
 import { Warehouse, type GateVisual } from './Warehouse';
 import { AircraftFleet, GroundFleet, RoadFleet, PassengerFleet } from './Vehicles';
 import { AirportDebugVisualizer } from './DebugVisualizer';
@@ -422,6 +423,7 @@ export default function Scene() {
         <DtgmMarkers />
         <CockpitInstruments />
         <CctvTowers />
+        <GroundPower />
         <Warehouse docks={gates} dockStates={gateStates.split(',') as GateVisual[]} />
         <AircraftFleet />
         <GroundFleet />
