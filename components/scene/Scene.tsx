@@ -21,6 +21,7 @@ import { TerminalPlaza } from './TerminalPlaza';
 import { BaggageSystem } from './BaggageSystem';
 import { TaxiwayLights } from './TaxiwayLights';
 import { RwslLights } from './RwslLights';
+import { VdgsDisplay } from './VdgsDisplay';
 import { Warehouse, type GateVisual } from './Warehouse';
 import { AircraftFleet, GroundFleet, RoadFleet, PassengerFleet } from './Vehicles';
 import { AirportDebugVisualizer } from './DebugVisualizer';
@@ -386,6 +387,7 @@ export default function Scene() {
         <BaggageSystem />
         <TaxiwayLights />
         <RwslLights />
+        <VdgsDisplay />
         <Warehouse docks={gates} dockStates={gateStates.split(',') as GateVisual[]} />
         <AircraftFleet />
         <GroundFleet />
